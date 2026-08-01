@@ -80,7 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
     deleteButton.type = 'button';
     deleteButton.textContent = 'Delete';
     deleteButton.addEventListener('click', () => {
-      item.remove();
+      // play removal animation, then remove from DOM
+      item.classList.add('removing');
+      // match duration in CSS animation (240ms)
+      setTimeout(() => item.remove(), 240);
     });
 
     item.append(checkbox, label, deleteButton);
